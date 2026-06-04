@@ -1,0 +1,21 @@
+# ejercicio5_critica.md
+
+## Critica a la solucion propuesta
+
+La solucion dice que para atender estudiantes en orden de llegada se puede usar una pila. Esto es incorrecto porque una pila es LIFO (Last In First Out) y se necesita FIFO (First In First Out).
+
+Una pila saca el ultimo elemento que entro. Una cola saca el primero que entro.
+
+Ejemplo: Llegan Ana, Luis, Carla. Con pila saldria Carla, el ultimo. Con cola saldria Ana, el primero.
+
+La correccion es usar una cola:
+
+Queue<String> cola = new LinkedList<>();
+cola.add("Ana");
+cola.add("Luis");
+cola.add("Carla");
+String primero = cola.poll();
+
+Esta respuesta parece correcta porque la IA confunde los terminos push/pop con enqueue/dequeue. Ademas genera texto que suena plausible aunque no entiende el concepto.
+
+Por eso siempre hay que probar el codigo con ejemplos concretos.
